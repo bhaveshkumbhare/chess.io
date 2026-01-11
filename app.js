@@ -3,10 +3,14 @@ const socket = require("socket.io");
 const http = require("http");
 const { Chess } = require("chess.js");
 const path = require("path");
+const dotenv = require('dotenv');
+dotenv.config();
 
 const app = express();
 const server = http.createServer(app);
 const io = socket(server);
+
+const PORT = process.env.PORT || 3000;
 
 const chess = new Chess();
 const player = {};
@@ -19,8 +23,6 @@ app.get("/", (req, res) => {
 });
 
 io.on("connection", (uniquesocket) => {
-  console.log("connected:", uniquesocket.id);
-
   // assign roles
   if (!player.white) {
     player.white = uniquesocket.id;
@@ -62,4 +64,7 @@ io.on("connection", (uniquesocket) => {
   });
 });
 
-server.listen(3000);
+
+server.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
